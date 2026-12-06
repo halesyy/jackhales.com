@@ -4,7 +4,6 @@ import {
   BookOpen,
   Boxes,
   BrainCircuit,
-  BriefcaseBusiness,
   Code2,
   Compass,
   Github,
@@ -69,7 +68,7 @@ const skillGroups = [
 
 export default function HomePage() {
   return (
-    <SiteShell>
+    <SiteShell home>
       <Head>
         <title>Jack Hales — AI Engineer</title>
         <meta name="description" content="Australian AI engineer building intelligent workflows, useful products and dependable technical systems." />
@@ -85,10 +84,10 @@ export default function HomePage() {
             I&apos;m Jack, a language-agnostic AI engineer focused on intelligent workflows, product systems and difficult technical problems. I choose the tools that fit the work, then turn ambiguity into dependable software people can actually use.
           </p>
           <div className="hero-actions">
-            <Link href="/background-and-experience" className="button button-dark">
-              Explore my work <ArrowRight size={16} />
+            <Link href="/articles" className="button button-dark">
+              Read the writing <ArrowRight size={16} />
             </Link>
-            <a href="mailto:me@jackhales.com" className="button button-outline">Email me</a>
+            <a href="mailto:me@jackhales.com" className="hero-quiet-link">or email me</a>
           </div>
         </Reveal>
 
@@ -103,7 +102,6 @@ export default function HomePage() {
                 <p className="eyebrow">Currently exploring</p>
                 <h2>AI flows, intelligent tools & prime-number research.</h2>
               </div>
-              <Link href="/article/prime-number-research-2024" aria-label="Read prime number research" className="round-link"><ArrowUpRight size={18} /></Link>
             </div>
           </MotionDiv>
         </Reveal>
@@ -142,7 +140,6 @@ export default function HomePage() {
       <section className="section-block">
         <Reveal className="section-heading">
           <div><p className="eyebrow">Selected work</p><h2>Products built for real operations.</h2></div>
-          <Link href="/background-and-experience" className="text-link">Full experience <ArrowRight size={15} /></Link>
         </Reveal>
         <Stagger className="project-grid">
           {projects.map((project) => (
@@ -192,7 +189,6 @@ export default function HomePage() {
             <div className="social-links">
               <a href="https://www.linkedin.com/in/jackhales/" target="_blank" rel="noreferrer"><Linkedin size={20} /><span>LinkedIn<small>Professional updates</small></span><ArrowUpRight size={16} /></a>
               <a href="https://github.com/halesyy/" target="_blank" rel="noreferrer"><Github size={20} /><span>GitHub<small>Code & experiments</small></span><ArrowUpRight size={16} /></a>
-              <Link href="/articles"><BriefcaseBusiness size={20} /><span>Writing<small>Research & ideas</small></span><ArrowUpRight size={16} /></Link>
             </div>
           </Reveal>
 

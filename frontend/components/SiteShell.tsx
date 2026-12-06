@@ -9,9 +9,12 @@ import { SubscribeCard } from "./SubscribeCard";
 
 type siteShellProps = {
   children: ReactNode;
+  // The home page has one main action and each link once, so it drops the
+  // frame's repeats of links it already shows in its own content.
+  home?: boolean;
 };
 
-export function SiteShell({ children }: siteShellProps) {
+export function SiteShell({ children, home = false }: siteShellProps) {
   const router = useRouter();
   const navigation = [
     { href: "/", label: "Home" },
@@ -44,9 +47,11 @@ export function SiteShell({ children }: siteShellProps) {
             })}
           </nav>
 
-          <a className="button button-dark nav-contact" href="mailto:me@jackhales.com">
-            <Mail size={16} /> Let&apos;s talk
-          </a>
+          {!home && (
+            <a className="button button-dark nav-contact" href="mailto:me@jackhales.com">
+              <Mail size={16} /> Let&apos;s talk
+            </a>
+          )}
         </div>
       </header>
 
@@ -56,29 +61,33 @@ export function SiteShell({ children }: siteShellProps) {
         <Reveal>
           <SubscribeCard />
         </Reveal>
-        <Reveal>
-          <div className="footer-card">
-            <div>
-              <p className="eyebrow">Have a thoughtful problem?</p>
-              <h2>Let&apos;s build something useful.</h2>
+        {!home && (
+          <Reveal>
+            <div className="footer-card">
+              <div>
+                <p className="eyebrow">Have a thoughtful problem?</p>
+                <h2>Let&apos;s build something useful.</h2>
+              </div>
+              <div className="footer-actions">
+                <a href="mailto:me@jackhales.com" className="button button-light">
+                  me@jackhales.com <ArrowUpRight size={16} />
+                </a>
+                <span>Australia</span>
+              </div>
             </div>
-            <div className="footer-actions">
-              <a href="mailto:me@jackhales.com" className="button button-light">
-                me@jackhales.com <ArrowUpRight size={16} />
-              </a>
-              <span>Australia</span>
-            </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        )}
         <div className="footer-meta">
           <span>© {new Date().getFullYear()} Jack Hales</span>
           <div className="footer-links">
             <a href="https://dataology.com.au" target="_blank" rel="noreferrer">
               Dataology <ArrowUpRight size={13} />
             </a>
-            <a href="https://pharmaportal.com.au" target="_blank" rel="noreferrer">
-              Pharma Portal <ArrowUpRight size={13} />
-            </a>
+            {!home && (
+              <a href="https://pharmaportal.com.au" target="_blank" rel="noreferrer">
+                Pharma Portal <ArrowUpRight size={13} />
+              </a>
+            )}
             <a href="https://geelongsoftware.com" target="_blank" rel="noopener" title="Geelong Software, my software studio in Geelong">
               Geelong Software <ArrowUpRight size={13} />
             </a>

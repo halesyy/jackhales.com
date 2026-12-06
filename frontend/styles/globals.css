@@ -340,9 +340,21 @@ textarea:focus {
   margin-top: 2rem;
 }
 
+.hero-quiet-link {
+  align-self: center;
+  padding: .5rem .35rem;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.hero-quiet-link:hover { color: var(--blue); }
+
 .profile-composition {
   position: relative;
-  max-width: 420px;
+  width: 100%;
+  max-width: 375px;
   justify-self: end;
 }
 
