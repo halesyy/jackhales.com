@@ -340,8 +340,6 @@ textarea:focus {
   margin-top: 2rem;
 }
 
-.home-phone-only { display: none; }
-
 .profile-composition {
   position: relative;
   width: 100%;
@@ -1358,8 +1356,6 @@ textarea:focus {
   .nav-contact {
     display: none;
   }
-
-  .home-phone-only { display: block; }
 
   .nav-links {
     justify-content: space-between;

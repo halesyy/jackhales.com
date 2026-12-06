@@ -9,8 +9,8 @@ import { SubscribeCard } from "./SubscribeCard";
 
 type siteShellProps = {
   children: ReactNode;
-  // The home page has one main action and each link once, so it drops the
-  // frame's repeats of links it already shows.
+  // The home page already links Pharma Portal in its own content, so it
+  // drops the footer's repeat of that link.
   home?: boolean;
 };
 
@@ -59,8 +59,7 @@ export function SiteShell({ children, home = false }: siteShellProps) {
         <Reveal>
           <SubscribeCard />
         </Reveal>
-        {/* Phones hide the menu's Let's talk button, so home keeps this card there as its one email link. */}
-        <Reveal className={home ? "home-phone-only" : undefined}>
+        <Reveal>
           <div className="footer-card">
             <div>
               <p className="eyebrow">Have a thoughtful problem?</p>
