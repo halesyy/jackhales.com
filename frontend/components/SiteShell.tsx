@@ -10,7 +10,7 @@ import { SubscribeCard } from "./SubscribeCard";
 type siteShellProps = {
   children: ReactNode;
   // The home page has one main action and each link once, so it drops the
-  // frame's repeats of links it already shows in its own content.
+  // frame's repeats of links it already shows.
   home?: boolean;
 };
 
@@ -47,11 +47,9 @@ export function SiteShell({ children, home = false }: siteShellProps) {
             })}
           </nav>
 
-          {!home && (
-            <a className="button button-dark nav-contact" href="mailto:me@jackhales.com">
-              <Mail size={16} /> Let&apos;s talk
-            </a>
-          )}
+          <a className="button button-dark nav-contact" href="mailto:me@jackhales.com">
+            <Mail size={16} /> Let&apos;s talk
+          </a>
         </div>
       </header>
 
@@ -61,22 +59,21 @@ export function SiteShell({ children, home = false }: siteShellProps) {
         <Reveal>
           <SubscribeCard />
         </Reveal>
-        {!home && (
-          <Reveal>
-            <div className="footer-card">
-              <div>
-                <p className="eyebrow">Have a thoughtful problem?</p>
-                <h2>Let&apos;s build something useful.</h2>
-              </div>
-              <div className="footer-actions">
-                <a href="mailto:me@jackhales.com" className="button button-light">
-                  me@jackhales.com <ArrowUpRight size={16} />
-                </a>
-                <span>Australia</span>
-              </div>
+        {/* Phones hide the menu's Let's talk button, so home keeps this card there as its one email link. */}
+        <Reveal className={home ? "home-phone-only" : undefined}>
+          <div className="footer-card">
+            <div>
+              <p className="eyebrow">Have a thoughtful problem?</p>
+              <h2>Let&apos;s build something useful.</h2>
             </div>
-          </Reveal>
-        )}
+            <div className="footer-actions">
+              <a href="mailto:me@jackhales.com" className="button button-light">
+                me@jackhales.com <ArrowUpRight size={16} />
+              </a>
+              <span>Australia</span>
+            </div>
+          </div>
+        </Reveal>
         <div className="footer-meta">
           <span>© {new Date().getFullYear()} Jack Hales</span>
           <div className="footer-links">

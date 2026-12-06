@@ -87,7 +87,6 @@ export default function HomePage() {
             <Link href="/articles" className="button button-dark">
               Read the writing <ArrowRight size={16} />
             </Link>
-            <a href="mailto:me@jackhales.com" className="hero-quiet-link">or email me</a>
           </div>
         </Reveal>
 

@@ -340,16 +340,7 @@ textarea:focus {
   margin-top: 2rem;
 }
 
-.hero-quiet-link {
-  align-self: center;
-  padding: .5rem .35rem;
-  color: var(--muted);
-  font-size: .85rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: .25em;
-}
-.hero-quiet-link:hover { color: var(--blue); }
+.home-phone-only { display: none; }
 
 .profile-composition {
   position: relative;
@@ -1367,6 +1358,8 @@ textarea:focus {
   .nav-contact {
     display: none;
   }
+
+  .home-phone-only { display: block; }
 
   .nav-links {
     justify-content: space-between;
