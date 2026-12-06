@@ -342,7 +342,8 @@ textarea:focus {
 
 .profile-composition {
   position: relative;
-  max-width: 420px;
+  width: 100%;
+  max-width: 375px;
   justify-self: end;
 }
 

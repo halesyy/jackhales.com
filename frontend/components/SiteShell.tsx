@@ -9,9 +9,12 @@ import { SubscribeCard } from "./SubscribeCard";
 
 type siteShellProps = {
   children: ReactNode;
+  // The home page already links Pharma Portal in its own content, so it
+  // drops the footer's repeat of that link.
+  home?: boolean;
 };
 
-export function SiteShell({ children }: siteShellProps) {
+export function SiteShell({ children, home = false }: siteShellProps) {
   const router = useRouter();
   const navigation = [
     { href: "/", label: "Home" },
@@ -76,9 +79,11 @@ export function SiteShell({ children }: siteShellProps) {
             <a href="https://dataology.com.au" target="_blank" rel="noreferrer">
               Dataology <ArrowUpRight size={13} />
             </a>
-            <a href="https://pharmaportal.com.au" target="_blank" rel="noreferrer">
-              Pharma Portal <ArrowUpRight size={13} />
-            </a>
+            {!home && (
+              <a href="https://pharmaportal.com.au" target="_blank" rel="noreferrer">
+                Pharma Portal <ArrowUpRight size={13} />
+              </a>
+            )}
             <a href="https://geelongsoftware.com" target="_blank" rel="noopener" title="Geelong Software, my software studio in Geelong">
               Geelong Software <ArrowUpRight size={13} />
             </a>
