@@ -14,10 +14,12 @@ export function Reveal({ children, className, delay = 0, viewportAmount = 0.12 }
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+      // The server renders this hidden, so the reduced-motion path must still
+      // reveal it (instantly, with no slide) or the content stays invisible.
+      initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: viewportAmount }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
