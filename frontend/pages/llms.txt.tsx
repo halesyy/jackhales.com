@@ -76,7 +76,7 @@ export function renderLlmsTxt(articles: articleSummary[]): string {
     "- [Geelong Software](https://geelongsoftware.com): apps, AI helpers and websites, with prices.",
     "- [AI training in Geelong](https://geelongsoftware.com/ai-training/geelong): in person around Geelong, the Bellarine and the Surf Coast.",
     "- [AI training in Melbourne](https://geelongsoftware.com/ai-training/melbourne) and [online anywhere in Australia](https://geelongsoftware.com/ai-training).",
-    "- [Share an idea](https://geelongsoftware.com/start): name, email and a sentence or two; Jack replies himself.",
+    "- [Share your idea](https://geelongsoftware.com/start): name, email and a sentence or two; Jack replies himself.",
     "- [Geelong Software's llms.txt](https://geelongsoftware.com/llms.txt): its services in full.",
     "",
     "## Future work in Australia",
