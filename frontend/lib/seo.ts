@@ -30,7 +30,7 @@ export const personJsonLd = {
     "Data pipelines",
     "Web applications",
   ],
-  sameAs: ["https://www.linkedin.com/in/jackhales/", "https://github.com/halesyy/", "https://geelongsoftware.com"],
+  sameAs: ["https://www.linkedin.com/in/jackhales/", "https://github.com/halesyy/"],
 };
 
 export const websiteJsonLd = {
