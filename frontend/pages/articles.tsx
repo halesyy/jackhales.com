@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "../components/Motion";
 import { SiteShell } from "../components/SiteShell";
 import { formatDate } from "../lib/date";
 import { fetchArticles } from "../lib/api";
+import { SITE_URL } from "../lib/seo";
 import type { articleSummary } from "../lib/types";
 
 type articlesPageProps = { articles: articleSummary[] };
@@ -31,6 +32,7 @@ export default function ArticlesPage({ articles }: articlesPageProps) {
       <Head>
         <title>Writing — Jack Hales</title>
         <meta name="description" content="Research journals, technical notes and ideas by Australian software engineer Jack Hales." />
+        <link rel="canonical" href={`${SITE_URL}/articles`} />
       </Head>
 
       <Reveal className="page-hero page-hero-row">

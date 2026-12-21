@@ -17,8 +17,10 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 
+import { JsonLd } from "../components/JsonLd";
 import { MotionDiv, MotionLink, Reveal, Stagger, StaggerItem } from "../components/Motion";
 import { SiteShell } from "../components/SiteShell";
+import { graph, personJsonLd, SITE_URL, websiteJsonLd } from "../lib/seo";
 
 const capabilities = [
   {
@@ -71,8 +73,15 @@ export default function HomePage() {
     <SiteShell home>
       <Head>
         <title>Jack Hales — AI Engineer</title>
-        <meta name="description" content="Australian AI engineer building intelligent workflows, useful products and dependable technical systems." />
+        <meta name="description" content="Jack Hales is an AI engineer in Geelong, Australia, building AI workflows, useful products and dependable technical systems." />
+        <link rel="canonical" href={SITE_URL} />
+        <meta property="og:type" content="profile" />
+        <meta property="og:title" content="Jack Hales — AI Engineer" />
+        <meta property="og:description" content="AI engineer in Geelong, Australia, building AI workflows, useful products and dependable technical systems." />
+        <meta property="og:image" content={`${SITE_URL}/jack-hales-picture-harbour.jpg`} />
+        <meta name="twitter:card" content="summary" />
       </Head>
+      <JsonLd data={graph(personJsonLd, websiteJsonLd)} />
 
       <section className="home-hero">
         <Reveal className="hero-copy">
@@ -94,7 +103,7 @@ export default function HomePage() {
           <MotionDiv className="profile-card card" whileHover={{ y: -6, rotate: -0.4 }} transition={{ type: "spring", stiffness: 260, damping: 22 }}>
             <div className="profile-image-wrap">
               <Image src="/jack-hales-picture-harbour.jpg" fill sizes="(max-width: 768px) 80vw, 400px" alt="Jack Hales at Sydney Harbour" className="profile-image" priority />
-              <span className="profile-location"><MapPin size={13} /> Australia</span>
+              <span className="profile-location"><MapPin size={13} /> Geelong, Australia</span>
             </div>
             <div className="profile-card-copy">
               <div>

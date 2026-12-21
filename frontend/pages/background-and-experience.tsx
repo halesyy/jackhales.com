@@ -2,8 +2,10 @@ import { ArrowUpRight, BookOpen, Boxes, CloudCog, Code2, Database, PlugZap, Tren
 import Head from "next/head";
 import Image from "next/image";
 
+import { JsonLd } from "../components/JsonLd";
 import { MotionLink, Reveal, Stagger, StaggerItem } from "../components/Motion";
 import { SiteShell } from "../components/SiteShell";
+import { graph, PERSON_ID, personJsonLd, SITE_URL, WEBSITE_ID } from "../lib/seo";
 
 const languages = ["JavaScript", "TypeScript", "Python", "Rust", "SQL", "Bash", "PHP", "HTML", "CSS"];
 const platforms = ["Machine learning", "Model evaluation", "Scikit-learn", "Optuna", "LangChain", "OpenAI API", "Anthropic API", "Agent workflows", "MCP", "Embeddings", "Vector search", "Next.js", "React", "Node.js", "FastAPI", "MongoDB", "PostgreSQL", "Docker", "AWS", "GCP"];
@@ -19,7 +21,18 @@ export default function BackgroundPage() {
       <Head>
         <title>Experience — Jack Hales</title>
         <meta name="description" content="Jack Hales' experience across software products, data platforms, integrations and technical research." />
+        <link rel="canonical" href={`${SITE_URL}/background-and-experience`} />
       </Head>
+      <JsonLd
+        data={graph({
+          "@type": "ProfilePage",
+          "@id": `${SITE_URL}/background-and-experience#webpage`,
+          url: `${SITE_URL}/background-and-experience`,
+          name: "Background and experience — Jack Hales",
+          isPartOf: { "@id": WEBSITE_ID },
+          mainEntity: { "@id": PERSON_ID },
+        }, personJsonLd)}
+      />
 
       <Reveal className="page-hero page-hero-row">
         <div>
