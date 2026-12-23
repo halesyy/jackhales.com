@@ -6,8 +6,6 @@ import {
   BrainCircuit,
   Code2,
   Compass,
-  Github,
-  Linkedin,
   MapPin,
   Music2,
   Network,
@@ -17,6 +15,7 @@ import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
 
+import { Github, Linkedin } from "../components/BrandIcons";
 import { JsonLd } from "../components/JsonLd";
 import { MotionDiv, MotionLink, Reveal, Stagger, StaggerItem } from "../components/Motion";
 import { SiteShell } from "../components/SiteShell";
