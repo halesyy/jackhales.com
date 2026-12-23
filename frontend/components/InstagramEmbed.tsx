@@ -1,4 +1,6 @@
-import { ExternalLink, Instagram } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+
+import { Instagram } from "./BrandIcons";
 
 type instagramEmbedProps = {
   postUrl: string;
