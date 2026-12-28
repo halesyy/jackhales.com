@@ -1261,6 +1261,30 @@ textarea:focus {
   gap: 0.8rem;
 }
 
+.footer-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.footer-buttons .button {
+  text-align: center;
+}
+
+.footer-buttons .button svg {
+  flex-shrink: 0;
+}
+
+.button-on-dark {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.button-on-dark:hover {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
 .footer-actions span {
   color: rgba(255, 255, 255, 0.56);
   font-size: 0.72rem;
@@ -1381,8 +1405,14 @@ textarea:focus {
     align-items: flex-start;
   }
 
+  .footer-buttons,
   .footer-actions .button {
     width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-buttons .button {
+    padding-inline: 0.5rem;
   }
 
   .home-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3.5rem; }
