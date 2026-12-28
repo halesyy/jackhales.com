@@ -7,6 +7,9 @@ import type { ReactNode } from "react";
 import { Reveal } from "./Motion";
 import { SubscribeCard } from "./SubscribeCard";
 
+// utm_* marks leads that came from this button; from= picks the form wording that fits it.
+const AI_HELP_URL = "https://geelongsoftware.com/start?from=ai-training-jackhales&utm_source=jackhales.com&utm_medium=referral&utm_campaign=footer-button";
+
 type siteShellProps = {
   children: ReactNode;
   // The home page already links Pharma Portal in its own content, so it
@@ -66,9 +69,14 @@ export function SiteShell({ children, home = false }: siteShellProps) {
               <h2>Let&apos;s build something useful.</h2>
             </div>
             <div className="footer-actions">
-              <a href="mailto:me@jackhales.com" className="button button-light">
-                me@jackhales.com <ArrowUpRight size={16} />
-              </a>
+              <div className="footer-buttons">
+                <a href="mailto:me@jackhales.com" className="button button-light">
+                  me@jackhales.com <ArrowUpRight size={16} />
+                </a>
+                <a href={AI_HELP_URL} target="_blank" rel="noopener" className="button button-on-dark">
+                  Get AI help for your business <ArrowUpRight size={16} />
+                </a>
+              </div>
               <span>Australia</span>
             </div>
           </div>
