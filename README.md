@@ -183,3 +183,10 @@ Since 15 Nov 2026 the database is `jackhales` in the host's one shared mongod (`
 Production routing uses `jackhales.com` and `www.jackhales.com` for Next.js, with `www` redirected to the apex domain. `api.jackhales.com` routes to FastAPI. Traefik terminates TLS for all three hostnames with the shared `letsencrypt` certificate resolver.
 
 On a fresh deployment, `/admin` offers one-time account setup for `me@jackhales.com`. Passwords are stored as salted scrypt hashes; the plaintext password is never stored.
+
+## Telling Bing about new pages
+
+After a deploy that adds or changes public pages, run `scripts/indexnow.sh` (every
+sitemap URL) or `scripts/indexnow.sh <url>...`. It tells Bing and other IndexNow search
+engines, with no account. `frontend/public/ee924f811b7eaa31400a7baf9f572a56.txt` is a public
+ownership token, not a secret, and must stay online for the notices to be trusted.
