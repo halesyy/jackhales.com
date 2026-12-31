@@ -1468,3 +1468,7 @@ textarea:focus {
 .read-next-link h2 { margin: .6rem 0 .5rem; font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.045em; line-height: 1.1; }
 .read-next-summary { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
 .read-next-go { display: inline-flex; align-items: center; gap: .35rem; margin-top: 1rem; color: var(--blue); font-size: .8rem; font-weight: 750; }
+.maths-puzzle { max-width: 850px; margin: 1.1rem auto 0; color: var(--muted); font-size: .88rem; line-height: 1.65; text-align: center; }
+.maths-puzzle a { color: var(--blue); font-weight: 750; }
+.maths-puzzle a:hover { text-decoration: underline; }
+.maths-puzzle svg { display: inline; vertical-align: -.12em; }

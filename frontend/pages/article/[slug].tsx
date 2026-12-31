@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { ArticleView } from "../../components/ArticleView";
 import { JsonLd } from "../../components/JsonLd";
+import { MathsPuzzleLink } from "../../components/MathsPuzzleLink";
 import { ReadNext } from "../../components/ReadNext";
 import { SiteShell } from "../../components/SiteShell";
 import { fetchArticle, fetchArticles, recordArticleView } from "../../lib/api";
@@ -104,6 +105,7 @@ export default function ArticlePage({ article, readNext }: articlePageProps) {
 
       <ArticleView article={article} views={views} />
       {readNext ? <ReadNext article={readNext} /> : null}
+      <MathsPuzzleLink slug={article.slug} />
     </SiteShell>
   );
 }
